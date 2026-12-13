@@ -18,7 +18,7 @@ export default function Login() {
         position: "top-right",
         autoClose: 2000,
       });
-      setTimeout(() => navigate("/"), 2000); // Delay agar toast bisa tampil
+      setTimeout(() => navigate("/dashboard"), 2000); // Delay agar toast bisa tampil
     } catch (err) {
       toast.error(err.response?.data?.message || "Login gagal!", {
         position: "top-right",

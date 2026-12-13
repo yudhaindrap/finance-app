@@ -246,7 +246,72 @@ export default function Dashboard() {
           )}
         </div>
       </div>
-      
+{/* Tombol & Modal Rate Us */}
+<button
+  onClick={() => document.getElementById("rateModal").style.display = "block"}
+  style={{
+    position: "fixed",
+    bottom: "20px",
+    right: "20px",
+    backgroundColor: "#1e40af",
+    color: "white",
+    padding: "10px 18px",
+    borderRadius: "9999px",
+    fontWeight: "bold",
+    fontSize: "12px",
+    zIndex: 9999,
+    boxShadow: "0 4px 6px rgba(0,0,0,0.1)"
+  }}
+>
+  Rate Us!
+</button>
+
+<div
+  id="rateModal"
+  style={{
+    display: "none",
+    position: "fixed",
+    inset: 0,
+    backgroundColor: "rgba(0,0,0,0.4)",
+    zIndex: 9998,
+    padding: "40px"
+  }}
+>
+  <div style={{
+    backgroundColor: "white",
+    margin: "auto",
+    maxWidth: "1000px",
+    height: "90vh",
+    borderRadius: "16px",
+    overflow: "hidden",
+    position: "relative"
+  }}>
+    <button
+      onClick={() => document.getElementById("rateModal").style.display = "none"}
+      style={{
+        position: "absolute",
+        top: "10px",
+        right: "20px",
+        fontSize: "24px",
+        background: "none",
+        border: "none",
+        color: "#333",
+        fontWeight: "bold",
+        cursor: "pointer"
+      }}
+    >
+      &times;
+    </button>
+
+    <iframe
+      src="https://widget-web-bbpjnjtgdiy.vercel.app/"
+      width="100%"
+      height="100%"
+      style={{ border: "none" }}
+      title="Rate Us Modal"
+    ></iframe>
+  </div>
+</div>
     </div>
   );
 }

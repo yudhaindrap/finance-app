@@ -62,7 +62,7 @@ export default function ProfilePage() {
   };
 
   const goToDashboard = () => {
-    navigate("/");
+    navigate("/dashboard");
   };
 
   const renderInitialAvatar = (name) => {
