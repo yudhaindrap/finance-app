@@ -1,89 +1,184 @@
+
 import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  ArrowRight,
+  BarChart3,
+  Eye,
+  EyeOff,
+  LockKeyhole,
+  Mail,
+  UserRound
+} from "lucide-react";
+import { toast } from "react-hot-toast";
 import API from "../services/api";
-import { useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
 
 export default function Register() {
-  const [form, setForm] = useState({ name: "", email: "", password: "" });
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    password: ""
+  });
+
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const submit = async (event) => {
+    event.preventDefault();
+
     try {
       await API.post("/auth/register", form);
-      toast.success("Registration successful! Please login.");
-      setTimeout(() => {
-        navigate("/login");
-      }, 2000);
-    } catch (err) {
-      toast.error(err.response?.data?.message || "Registration failed");
+      toast.success("Akun berhasil dibuat");
+      navigate("/login");
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Registrasi gagal");
     }
   };
 
   return (
-    <div className="min-h-screen flex">
-      {/* LEFT - Form */}
-      <div className="w-full md:w-1/2 flex items-center justify-center bg-white px-8">
-        <form
-          onSubmit={handleSubmit}
-          className="w-full max-w-md space-y-6"
-        >
-          <div className="text-3xl font-bold text-gray-800 mb-2">Create account</div>
-          <p className="text-sm text-gray-500 mb-6">
-            Sign up to manage your finances efficiently.
-          </p>
-
-          <input
-            type="text"
-            placeholder="Name"
-            className="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring focus:border-blue-400"
-            onChange={(e) => setForm({ ...form, name: e.target.value })}
-            required
-          />
-          <input
-            type="email"
-            placeholder="Email"
-            className="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring focus:border-blue-400"
-            onChange={(e) => setForm({ ...form, email: e.target.value })}
-            required
-          />
-          <input
-            type="password"
-            placeholder="Password"
-            className="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring focus:border-blue-400"
-            onChange={(e) => setForm({ ...form, password: e.target.value })}
-            required
-          />
-
-          <button
-            type="submit"
-            className="w-full bg-black text-white py-2 rounded hover:bg-gray-800 transition duration-300"
-          >
-            Register
-          </button>
-
-          <p className="text-sm text-gray-500 text-center">
-            Already have an account?{" "}
-            <a href="/login" className="text-blue-500 hover:underline">
-              Login
-            </a>
-          </p>
-        </form>
+    <div className="auth-page">
+      <div className="auth-brand">
+        <div className="brand-mark">
+          <BarChart3 size={20} />
+        </div>
+        <span>Finora</span>
       </div>
 
-      {/* RIGHT - Illustration */}
-      <div className="hidden md:flex w-1/2 bg-blue-700 text-white items-center justify-center">
-        <div className="text-center px-8">
-          <img
-            src="/illustration2.png"
-            alt="register illustration"
-            className="w-80 mx-auto mb-8"
-          />
-          <h2 className="text-2xl font-bold mb-2">Take Control</h2>
-          <p className="text-sm text-blue-100">
-            Sign up today and start managing your personal finance with ease.
+      <div className="auth-layout">
+        <section className="auth-visual">
+          <div className="visual-grid" />
+          <span className="pill">Mulai dalam beberapa langkah</span>
+
+          <h1>
+            Ruang yang lebih tenang untuk mengatur uang Anda.
+          </h1>
+
+          <p>
+            Bangun kebiasaan finansial yang konsisten dengan insight
+            yang mudah dipahami.
           </p>
-        </div>
+
+          <div className="visual-list">
+            <span>
+              01 <b>Catat transaksi</b>
+            </span>
+            <span>
+              02 <b>Pahami pola</b>
+            </span>
+            <span>
+              03 <b>Capai tujuan</b>
+            </span>
+          </div>
+        </section>
+
+        <section className="auth-card">
+          <div className="auth-heading">
+            <span className="eyebrow">Buat akun</span>
+            <h2>Mulai perjalanan Anda</h2>
+            <p className="muted">
+              Satu akun untuk pengalaman finansial yang lebih
+              teratur.
+            </p>
+          </div>
+
+          <form onSubmit={submit} className="form-grid">
+            <label className="label">
+              Nama lengkap
+
+              <div className="input-icon">
+                <UserRound size={17} />
+
+                <input
+                  className="field"
+                  value={form.name}
+                  onChange={e =>
+                    setForm({
+                      ...form,
+                      name: e.target.value
+                    })
+                  }
+                  placeholder="Nama Anda"
+                  required
+                />
+              </div>
+            </label>
+
+            <label className="label">
+              Email
+
+              <div className="input-icon">
+                <Mail size={17} />
+
+                <input
+                  className="field"
+                  type="email"
+                  value={form.email}
+                  onChange={e =>
+                    setForm({
+                      ...form,
+                      email: e.target.value
+                    })
+                  }
+                  placeholder="nama@email.com"
+                  required
+                />
+              </div>
+            </label>
+
+            <label className="label">
+              Kata sandi
+
+              <div className="input-icon">
+                <LockKeyhole size={17} />
+
+                <input
+                  className="field"
+                  type={showPassword ? "text" : "password"}
+                  value={form.password}
+                  onChange={e =>
+                    setForm({
+                      ...form,
+                      password: e.target.value
+                    })
+                  }
+                  placeholder="Minimal 6 karakter"
+                  required
+                />
+
+                <button
+                  type="button"
+                  className="input-action"
+                  onClick={() =>
+                    setShowPassword(!showPassword)
+                  }
+                  aria-label="Tampilkan kata sandi"
+                >
+                  {showPassword ? (
+                    <EyeOff size={17} />
+                  ) : (
+                    <Eye size={17} />
+                  )}
+                </button>
+              </div>
+            </label>
+
+            <button
+              className="button button-primary button-full"
+              type="submit"
+            >
+              Buat akun <ArrowRight size={17} />
+            </button>
+          </form>
+
+          <p className="auth-foot muted">
+            Sudah memiliki akun?{" "}
+            <Link to="/login">Masuk sekarang</Link>
+          </p>
+
+          <Link to="/guest" className="guest-link">
+            Coba tanpa membuat akun
+          </Link>
+        </section>
       </div>
     </div>
   );
