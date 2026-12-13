@@ -68,3 +68,9 @@ cd client
 npm run build
 npm test -- --watchAll=false
 ```
+
+## Fitur lanjutan
+
+Mode tamu juga mendukung filter berdasarkan jenis dan kategori, pengurutan transaksi, budget pengeluaran, target tabungan, insight otomatis, dan tema gelap. Seluruh pengaturan mode tamu tersimpan lokal di browser.
+
+Pengguna dapat mengaktifkan tema gelap melalui tombol tema pada topbar. Preferensi tema disimpan pada `localStorage`.
